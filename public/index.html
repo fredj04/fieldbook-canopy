@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fieldbook Canopy</title>
+  <meta name="description" content="A calm daily-practice habit plant for cybersecurity learners, grown from 30 days of public GitHub activity.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="wordmark" href="#top" aria-label="Fieldbook Canopy, top of page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="wordmark-mark"><path d="M12 21V9M12 13c-3 0-5-2-5.5-5 3 0 5 2 5.5 5Zm0-2c.5-3 2.5-5 5.5-5-.5 3-2.5 5-5.5 5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Fieldbook Canopy
+      </a>
+      <nav aria-label="Sections" class="sections">
+        <a href="#specimen">Specimen</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#breakdown">Breakdown</a>
+        <a href="#history">History</a>
+      </nav>
+      <button type="button" class="btn btn-primary" id="check-handle">Check Handle</button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <span id="top"></span>
+
+    <!-- Lookup & preview -->
+    <section class="lookup" aria-labelledby="lookup-title">
+      <h1 id="lookup-title" class="visually-hidden">Look up a GitHub handle</h1>
+      <form id="lookup-form" class="lookup-form" novalidate>
+        <label for="username" class="field-label">GitHub username</label>
+        <div class="field-row">
+          <span class="at" aria-hidden="true">@</span>
+          <input id="username" name="username" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                 maxlength="39" placeholder="octocat" aria-describedby="username-hint lookup-error">
+          <button type="submit" class="btn btn-primary" id="analyze">Analyze</button>
+        </div>
+        <p id="username-hint" class="hint">Public activity only · no sign-in, no API key.</p>
+        <p id="lookup-error" class="alert" role="alert" hidden></p>
+      </form>
+      <div class="presets" role="group" aria-labelledby="presets-label">
+        <span id="presets-label" class="field-label">Preview a stage</span>
+        <div class="preset-row">
+          <button type="button" class="btn btn-quiet" data-preset="blooming"><span aria-hidden="true">✿</span> Blooming</button>
+          <button type="button" class="btn btn-quiet" data-preset="healthy"><span aria-hidden="true">◆</span> Healthy</button>
+          <button type="button" class="btn btn-quiet" data-preset="sprout"><span aria-hidden="true">△</span> Sprout</button>
+          <button type="button" class="btn btn-quiet" data-preset="wilted"><span aria-hidden="true">▽</span> Wilted</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="context-line" class="context-line" aria-live="polite"></p>
+
+    <!-- Hero split -->
+    <section class="hero" id="specimen" aria-labelledby="specimen-title">
+      <figure class="plate"><div class="plate-inner">
+        <div class="plate-head">
+          <h2 id="specimen-title" class="eyebrow">Specimen plate</h2>
+          <p class="plate-meta mono" id="plate-meta"></p>
+        </div>
+        <div class="plant-stage" id="plant-stage">
+          <svg id="plant" viewBox="0 0 420 520" role="group" aria-label="Potted herb, one leaf node per day"></svg>
+        </div>
+        <figcaption class="legend" id="plant-legend">
+          <span><i class="lg lg-active" aria-hidden="true"></i>● active</span>
+          <span><i class="lg lg-burst" aria-hidden="true"></i>▲ capped &gt;15</span>
+          <span><i class="lg lg-lab" aria-hidden="true"></i>◆ private lab</span>
+          <span><i class="lg lg-gap" aria-hidden="true"></i>✕ −2 gap scar</span>
+          <span><i class="lg lg-rest" aria-hidden="true"></i>· rest</span>
+        </figcaption>
+      </div></figure>
+
+      <div class="diagnosis" aria-labelledby="diag-title">
+        <h2 id="diag-title" class="eyebrow">Diagnosis &amp; practice</h2>
+        <div class="readout">
+          <p class="score"><span id="score-num">–</span><span class="score-of"> / 30</span></p>
+          <p class="score-raw mono" id="score-raw" hidden></p>
+        </div>
+        <p class="stage-line"><span class="stage-glyph" id="stage-glyph" aria-hidden="true"></span> <span id="stage-name" class="stage-name"></span> <span class="mono muted" id="stage-range"></span></p>
+        <p class="split-counts mono" id="split-counts"></p>
+        <div class="pin-row">
+          <button type="button" class="btn btn-quiet" id="pin-btn" aria-pressed="false" disabled>Pin Handle</button>
+          <span class="muted small" id="pin-note"></span>
+        </div>
+
+        <dl class="metrics">
+          <div><dt>Active pts</dt><dd class="mono" id="m-active">–</dd></div>
+          <div><dt>Longest gap</dt><dd class="mono" id="m-gap">–</dd></div>
+          <div><dt>Days &gt;15</dt><dd class="mono" id="m-burst">–</dd></div>
+          <div><dt>Gap penalty</dt><dd class="mono" id="m-penalty">–</dd></div>
+        </dl>
+
+        <h3 class="subhead">Why it looks this way</h3>
+        <p id="diagnosis-text" class="prose"></p>
+
+        <h3 class="subhead">Next practice moves</h3>
+        <ol id="suggestions" class="suggestions"></ol>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="block" id="timeline" aria-labelledby="timeline-title">
+      <div class="block-head">
+        <h2 id="timeline-title" class="section-title">30-day timeline</h2>
+        <div class="filters" role="group" aria-label="Filter days">
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" class="filter" data-filter="rest" aria-pressed="false">Rest</button>
+          <button type="button" class="filter" data-filter="gap" aria-pressed="false">Gaps 3+</button>
+          <button type="button" class="filter" data-filter="burst" aria-pressed="false">Capped &gt;15</button>
+        </div>
+      </div>
+      <div class="chart">
+        <div class="cap-line" aria-hidden="true"><span class="mono">15/day cap</span></div>
+        <div id="bars" class="bars" role="listbox" aria-label="Days, oldest to newest. Use arrow keys to move." aria-orientation="horizontal"></div>
+      </div>
+      <div class="axis mono" aria-hidden="true"><span id="axis-start"></span><span>Day 1 → Day 30 (today)</span><span id="axis-end"></span></div>
+
+      <div class="inspector" id="inspector" aria-live="polite">
+        <div class="insp-main">
+          <p class="insp-date" id="insp-date"></p>
+          <p class="insp-facts mono" id="insp-facts"></p>
+          <p class="insp-rule" id="insp-rule"></p>
+          <p class="insp-edge" id="insp-edge" hidden></p>
+        </div>
+        <div class="insp-lab">
+          <button type="button" class="btn btn-quiet" id="lab-toggle" aria-pressed="false">◇ Log private lab</button>
+          <label class="visually-hidden" for="lab-note">Lab note</label>
+          <input type="text" id="lab-note" maxlength="60" placeholder="Optional note, e.g. HTB lab" disabled>
+          <p class="muted small" id="lab-hint"></p>
+        </div>
+      </div>
+      <p class="quiet-note">GitHub buckets contributions by its own date boundary, so a late-night local commit can briefly show on the wrong day or lag a little. <span id="estimated-note" hidden>Some counts in this window were estimated from GitHub's shading because an exact count wasn't available.</span></p>
+    </section>
+
+    <!-- Breakdown -->
+    <section class="block" id="breakdown" aria-labelledby="breakdown-title">
+      <h2 id="breakdown-title" class="section-title">Breakdown</h2>
+      <div class="breakdown-grid">
+        <div>
+          <h3 class="subhead">Rule-by-rule arithmetic</h3>
+          <table class="math mono" id="math"></table>
+          <p class="quiet-note" id="day1-note" hidden></p>
+        </div>
+        <div>
+          <h3 class="subhead">Capped burst days</h3>
+          <ul class="plain-list mono" id="capped-list"></ul>
+          <h3 class="subhead">Penalized gaps (3+ days)</h3>
+          <ul class="plain-list mono" id="gaps-list"></ul>
+        </div>
+        <div>
+          <h3 class="subhead">Health scale</h3>
+          <ol class="scale" id="scale"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="block" id="history" aria-labelledby="history-title">
+      <div class="block-head">
+        <h2 id="history-title" class="section-title">Local history</h2>
+        <div class="history-actions">
+          <button type="button" class="btn btn-quiet" id="snap-btn" disabled>Save snapshot</button>
+          <button type="button" class="btn btn-quiet" id="export-btn">Export JSON</button>
+          <label class="btn btn-quiet file-btn">Import JSON<input type="file" id="import-file" accept="application/json,.json"></label>
+          <span id="clear-zone"></span>
+        </div>
+      </div>
+      <p class="muted small">Stored only in this browser · up to 20 snapshots · lab check-ins and history are never uploaded.</p>
+      <p id="history-status" class="small" role="status"></p>
+      <ol class="history" id="history-list"></ol>
+    </section>
+  </main>
+
+  <footer class="wrap footer muted small">
+    Fieldbook Canopy · scores are rule-based and fully shown above · public data from github.com
+  </footer>
+</body>
+</html>
