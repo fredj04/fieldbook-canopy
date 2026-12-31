@@ -11,6 +11,13 @@ npm start        # http://localhost:5173  (PORT env var to change)
 npm test         # scoring rules, username validation, calendar parsing
 ```
 
+## Deploy (Render, free)
+
+The repo includes a `render.yaml` Blueprint. In Render choose **New → Blueprint**, connect this repository, and click **Apply**. Render runs `npm start`, sets `PORT` itself, and checks `/api/health`. No secrets or API keys are needed.
+
+- The public proxy allows 30 lookups per minute per client by default. Change this with the `RATE_LIMIT_PER_MIN` environment variable.
+- Free Render services sleep when idle, so the first visit after a quiet spell can take about 30 seconds.
+
 ## Files
 
 | File | Role |

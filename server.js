@@ -159,7 +159,31 @@ function sendJSON(res, status, body, headers = {}) {
   res.end(JSON.stringify(body));
 }
 
+// Per-client rate limit for the public proxy (fixed 1-minute window).
+const RATE_LIMIT = Number(process.env.RATE_LIMIT_PER_MIN) || 30;
+const hits = new Map(); // ip -> { start, n }
+function clientIp(req) {
+  // Behind Render/other proxies the real client is the first X-Forwarded-For entry.
+  const fwd = req.headers['x-forwarded-for'];
+  return (typeof fwd === 'string' && fwd.split(',')[0].trim()) || req.socket.remoteAddress || 'unknown';
+}
+function rateLimited(req) {
+  const ip = clientIp(req);
+  const now = Date.now();
+  const h = hits.get(ip);
+  if (!h || now - h.start > 60000) {
+    if (hits.size > 5000) hits.clear();
+    hits.set(ip, { start: now, n: 1 });
+    return 0;
+  }
+  h.n++;
+  return h.n > RATE_LIMIT ? Math.ceil((h.start + 60000 - now) / 1000) : 0;
+}
+
 async function handleApi(req, res, url) {
+  if (url.pathname === '/api/health') return sendJSON(res, 200, { ok: true });
+  const wait = rateLimited(req);
+  if (wait) return sendJSON(res, 429, { error: `Too many lookups from this connection. Try again in about ${wait} seconds.`, retryAfter: wait }, { 'Retry-After': String(wait) });
   const m = /^\/api\/github\/contributions\/([^/]+)$/.exec(url.pathname);
   if (!m) return sendJSON(res, 404, { error: 'Not found.' });
   if (req.method !== 'GET') return sendJSON(res, 405, { error: 'Method not allowed.' }, { Allow: 'GET' });

@@ -1,0 +1,15 @@
+# Render Blueprint: one free Node web service, no build step, no secrets.
+services:
+  - type: web
+    name: fieldbook-canopy
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: RATE_LIMIT_PER_MIN
+        value: "30"
