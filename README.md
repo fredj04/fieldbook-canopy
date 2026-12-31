@@ -13,6 +13,8 @@ npm test         # scoring rules, username validation, calendar parsing
 
 ## Deploy (Render, free)
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/fredj04/fieldbook-canopy)
+
 The repo includes a `render.yaml` Blueprint. In Render choose **New → Blueprint**, connect this repository, and click **Apply**. Render runs `npm start`, sets `PORT` itself, and checks `/api/health`. No secrets or API keys are needed.
 
 - The public proxy allows 30 lookups per minute per client by default. Change this with the `RATE_LIMIT_PER_MIN` environment variable.
